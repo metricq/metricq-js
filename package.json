@@ -10,23 +10,19 @@
     "packages/*"
   ],
   "scripts": {
-    "lint": "eslint packages --ext .js",
+    "lint": "eslint packages",
     "format": "prettier --check 'packages/**/*.js'"
   },
   "author": "Mario Bielert <mario.bielert@tu-dresden.de>",
   "license": "BSD-3-Clause",
   "devDependencies": {
-    "@babel/core": "^7.22.1",
-    "@babel/eslint-parser": "^7.21.8",
-    "@babel/preset-env": "^7.22.4",
-    "babel-loader": "^9.1.2",
-    "eslint": "^8.41.0",
-    "eslint-config-prettier": "^8.8.0",
-    "eslint-plugin-prettier": "^4.2.1",
-    "prettier": "2.8.8"
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.14.0",
+    "prettier": "3.10.1"
   },
   "browser": {
     "child_process": false
   },
-  "packageManager": "yarn@3.2.1"
+  "packageManager": "yarn@4.19.0"
 }

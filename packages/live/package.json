@@ -14,8 +14,8 @@
   "author": "Mario Bielert <mario.bielert@tu-dresden.de>",
   "license": "BSD-3-Clause",
   "dependencies": {
-    "moment": "^2.29.1",
-    "websocket": "^1.0.33"
+    "moment": "^2.31.0",
+    "websocket": "^1.0.35"
   },
   "browser": {
     "child_process": false
