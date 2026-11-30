@@ -1,4 +1,4 @@
-name: Publish packages to GitHub Packages
+name: Publish packages to npm
 on:
   release:
     types: [created]
@@ -9,13 +9,15 @@ jobs:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - run: corepack enable
+      - uses: actions/setup-node@v7
         with:
-          node-version: '16.x'
+          node-version: lts/*
+          cache: yarn
           # Defaults to the user or organization that owns the workflow file
           scope: '@metricq'
-      - run: yarn install
-      - run: yarn workspaces foreach npm publish --tolerate-republish --access public
+      - run: yarn install --immutable
+      - run: yarn workspaces foreach --all --no-private npm publish --tolerate-republish --access public
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
